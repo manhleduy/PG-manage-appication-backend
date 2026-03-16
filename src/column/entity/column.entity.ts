@@ -4,21 +4,29 @@ export class Column{
     name: string;
     type: string;
     
-    nullQuery: string
-
-    constructor(name: string, type: string){
+    nullQuery: string;
+    typeQuery: string;
+    defaultValQuery: any;
+    constructor(name: string){
         this.name=name;
-        this.type=type.toUpperCase();
+    
     }
 
     getGenerateQuery():string{        
         return this.name+" "
-        +this.type+" "
+        +this.typeQuery+" "
         +this.nullQuery+" "
-        
-        
+    }
+    setType(type: string){
+        this.typeQuery=type.toUpperCase();
+        return this;
     }   
     
+    setDefaultVal(defaultVal: any){
+        if(!defaultVal||defaultVal===undefined)return this;
+        this.defaultValQuery= "DEFAULT "+defaultVal;
+        return this;
+    }
     
     setNull(isNullable:boolean| undefined):Column{
         if(isNullable===undefined){

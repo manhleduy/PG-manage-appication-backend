@@ -44,8 +44,11 @@ export class Table{
     
     setColumns(columns: ColumnDTO[]): Table{
         this.columnQuery= columns.reduce((acc, curr)=>{
-            const newColumn= new Column(curr.name, curr.type);
-            newColumn.setNull(curr.isNullable);
+            const newColumn= new Column(curr.name);
+            newColumn
+            .setType(curr.type)
+            .setDefaultVal(curr.defaultVal)
+            .setNull(curr.isNullable);
             return acc + newColumn.getGenerateQuery()+",\n" 
         }, "")
         return this;
